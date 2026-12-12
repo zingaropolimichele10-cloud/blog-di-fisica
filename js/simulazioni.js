@@ -13,7 +13,7 @@ isochor:['Temperatura (K)',150,600,300,10,x=>'Pressione: '+(100*x/300).toFixed(1
 brownian:['Temperatura del modello (K)',100,700,300,10,x=>'Agitazione relativa: '+Math.sqrt(x/300).toFixed(2)]
 };
 const [label,min,max,val,step,calc]=settings[type];
-el.innerHTML='<small>MINI LABORATORIO · Esplora la legge</small><p><label>'+label+'<input type="range" min="'+min+'" max="'+max+'" value="'+val+'" step="'+step+'"></label></p><p>Valore: <span></span></p><output></output><canvas width="600" height="230" aria-label="Rappresentazione schematica del laboratorio"></canvas><small>Schema didattico, dimensioni e velocità grafiche non in scala.</small>';
+el.innerHTML='<small>MINI LABORATORIO · Esplora la legge</small><p><label>'+label+'<input type="range" min="'+min+'" max="'+max+'" value="'+val+'" step="'+step+'"></label></p><p>Valore: <span></span></p><output></output><canvas width="600" height="230" aria-label="Rappresentazione schematica del laboratorio"></canvas>';
 const input=el.querySelector('input'), canvas=el.querySelector('canvas'),c=canvas.getContext('2d');
 const particles=Array.from({length:35},()=>({x:30+Math.random()*240,y:30+Math.random()*160,vx:(Math.random()-.5)*3,vy:(Math.random()-.5)*3}));
 let brown={x:300,y:115},trail=[];
