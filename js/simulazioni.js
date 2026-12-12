@@ -2,7 +2,7 @@
 function makeLab(el,type){
 const settings={
 hydro:['Profondità (m)',0,10,2,.1,x=>'Pressione relativa: '+(9.81*x).toFixed(2)+' kPa'],
-venturi:['Rapporto A₂/A₁',.2,1,.5,.05,x=>'Velocità: '+(2/x).toFixed(2)+' m/s · Δp: '+(.5*((2/x)**2-4)).toFixed(2)+' kPa'],
+venturi:['Rapporto A₂/A₁',.2,1,.5,.05,x=>'Velocità: '+(2/x).toFixed(2)+' m/s · p₁ − p₂: '+(.5*((2/x)**2-4)).toFixed(2)+' kPa'],
 torricelli:['Profondità del foro (m)',0,5,2,.1,x=>'Velocità: '+Math.sqrt(19.62*x).toFixed(2)+' m/s'],
 poiseuille:['Raggio (mm)',1,5,2,.1,x=>'Portata relativa a R = 1 mm: '+(x**4).toFixed(1)+' volte'],
 thermal:['Temperatura (°C)',-100,200,20,1,x=>(x+273.15).toFixed(2)+' K · Barra di alluminio: '+(1+23e-6*x).toFixed(6)+' m'],
