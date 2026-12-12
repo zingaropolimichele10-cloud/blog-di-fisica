@@ -1,0 +1,7 @@
+// Costruisce gli articoli e gestisce i quiz.
+const root=document.querySelector('#content');let count=0;let solved=new Set();try{solved=new Set(JSON.parse(localStorage.getItem('fisica-progress')||'[]'))}catch{}
+for(const [id,title,items] of groups){const section=document.createElement('section');section.id=id;section.innerHTML='<h2>'+title+'</h2>';root.append(section);
+for(const [title,body,formula,q,opts,correct,explain,lab] of items){const index=count++;const a=document.createElement('article');a.innerHTML='<h3>'+title+'</h3><p>'+body+'</p><div class="formula">'+formula+'</div>';if(lab){const l=document.createElement('div');l.className='lab';a.append(l);makeLab(l,lab)}
+const box=document.createElement('div');box.className='quiz';box.innerHTML='<small>TOCCA A TE · '+(index+1)+'</small><h3>'+q+'</h3><div class="choices"></div><p aria-live="polite"></p>';
+opts.forEach((s,i)=>{const b=document.createElement('button');b.textContent='ABC'[i]+'. '+s;b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.className='');b.className=i===correct?'correct':'wrong';box.querySelector('p').textContent=(i===correct?'Esatto! ':'Non proprio. ')+explain;if(i===correct){solved.add(index);document.querySelector('#score').textContent=solved.size;try{localStorage.setItem('fisica-progress',JSON.stringify([...solved]))}catch{}}};box.querySelector('.choices').append(b)});a.append(box);section.append(a)}}
+document.querySelector('#total').textContent=count;document.querySelector('#score').textContent=solved.size;
