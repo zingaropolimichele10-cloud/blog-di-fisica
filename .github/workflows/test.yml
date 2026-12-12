@@ -15,3 +15,9 @@ jobs:
         with:
           node-version: '22'
       - run: node tests/contenuti.test.cjs
+      - run: npm install --no-save playwright@1.58.2
+      - run: npx playwright install --with-deps chromium webkit
+      - run: |
+          python3 -m http.server 8000 > /tmp/blog-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:8000 >/dev/null && break; sleep 1; done
+          node tests/browser.cjs
